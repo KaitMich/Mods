@@ -1,0 +1,6 @@
+name=Bed Respawn
+id=BedRespawn
+modversion=1.0.0
+poster=poster.png
+description=Claim any bed as your multiplayer respawn point. Right-click a bed to set it as your spawn location. After death, you respawn at your claimed bed instead of a random location. Includes full SP debug logging for testing.
+versionMin=42.0.0

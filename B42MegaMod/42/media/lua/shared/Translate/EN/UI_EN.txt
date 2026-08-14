@@ -1,0 +1,20 @@
+UI_EN = {
+    -- Gut Feelings traits
+    UI_trait_steelstomach = "Steel Stomach",
+    UI_trait_steelstomachDesc = "Your gut is practically made of iron. Food goes down easy and carb crashes hit softer.",
+    UI_trait_foodie = "Foodie",
+    UI_trait_foodieDesc = "You live to eat. Every meal lifts your spirits and takes the edge off boredom.",
+    UI_trait_religiousfaster = "Religious Faster",
+    UI_trait_religiousfasterDesc = "On Sundays you do not eat. Your faith overrides your hunger completely.",
+    UI_trait_diabetes = "Diabetic",
+    UI_trait_diabetesDesc = "You require regular insulin. Neglecting it causes escalating discomfort, and eventually organ failure.",
+    UI_trait_guiltyeater = "Guilty Eater",
+    UI_trait_guiltyeaterDesc = "Food is comfort and shame in equal measure. Eating when barely hungry wrecks your mood.",
+    UI_trait_bingeeater = "Binge Eater",
+    UI_trait_bingeeaterDesc = "Once a week your hunger triples. Good luck managing that.",
+    UI_trait_lactoseintolerant = "Lactose Intolerant",
+    UI_trait_lactoseintolerantDesc = "Dairy makes you violently ill. Avoid milk, cheese, butter and ice cream.",
+    -- Drawing perk
+    UI_perk_Drawing = "Drawing",
+    UI_perk_DrawingDesc = "The ability to create art from paper and pen. Higher levels produce better quality drawings faster.",
+}

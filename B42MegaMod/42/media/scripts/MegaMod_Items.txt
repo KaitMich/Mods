@@ -1,0 +1,1630 @@
+module Base
+{
+    /* ─────────────────────────────────────────────────────────────────────────
+       GUT FEELINGS MEDICAL ITEMS
+       v9: Insulin changed to Syringe model (needle, not pills).
+           Tags = base:consumable required for B42 use-item pipeline.
+    ───────────────────────────────────────────────────────────────────────── */
+    item KD_Insulin
+    {
+        ItemType = base:drainable,
+        DisplayCategory = FirstAid,
+        Weight = 0.1,
+        Icon = KD_Insulin,
+        Medical = true,
+        UseDelta = 0.2,
+        UseWhileEquipped = false,
+        StaticModel = Syringe,
+        WorldStaticModel = Syringe_Ground,
+        Tags = base:consumable,
+    }
+
+    item KD_ProteinShake
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        EatType = Drink,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromCan,
+        Weight = 0.8,
+        Icon = KD_ProteinShake,
+        HungerChange = -17.0,
+        ThirstChange = -10.0,
+        Calories = 200.0,
+        Carbohydrates = 8.0,
+        Proteins = 40.0,
+        Lipids = 3.0,
+        DaysFresh = 90,
+        DaysTotallyRotten = 180,
+        Tags = base:consumable,
+    }
+
+    item KD_PillsTapeworm
+    {
+        ItemType = base:drainable,
+        DisplayCategory = FirstAid,
+        Weight = 0.1,
+        Icon = KD_PillsTapeworm,
+        Medical = true,
+        UseDelta = 1.0,
+        UseWhileEquipped = false,
+        StaticModel = PillBottle,
+        WorldStaticModel = PillBottleGround,
+        Tags = base:consumable,
+        Tooltip = Tooltip_KD_PillsTapeworm,
+    }
+
+    item KD_PillsDiet
+    {
+        ItemType = base:drainable,
+        DisplayCategory = FirstAid,
+        Weight = 0.2,
+        Icon = KD_PillsDiet,
+        Medical = true,
+        UseDelta = 0.2,
+        UseWhileEquipped = false,
+        StaticModel = PillBottle,
+        WorldStaticModel = PillBottleGround,
+        Tags = base:consumable,
+        Tooltip = Tooltip_KD_PillsDiet,
+    }
+
+    item KD_PillsNausea
+    {
+        ItemType = base:drainable,
+        DisplayCategory = FirstAid,
+        Weight = 0.2,
+        Icon = KD_PillsNausea,
+        Medical = true,
+        UseDelta = 0.2,
+        UseWhileEquipped = false,
+        StaticModel = PillBottle,
+        WorldStaticModel = PillBottleGround,
+        Tags = base:consumable,
+        Tooltip = Tooltip_KD_PillsNausea,
+    }
+
+    item KD_PillsLaxative
+    {
+        ItemType = base:drainable,
+        DisplayCategory = FirstAid,
+        Weight = 0.2,
+        Icon = KD_PillsLaxative,
+        Medical = true,
+        UseDelta = 0.2,
+        UseWhileEquipped = false,
+        StaticModel = PillBottle,
+        WorldStaticModel = SleepingTablets_Ground,
+        Tags = base:consumable,
+        Tooltip = Tooltip_KD_PillsLaxative,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       KAIT'S MISC: WEAPONS & TOOLS
+    ───────────────────────────────────────────────────────────────────────── */
+    item MissMichonne
+    {
+        ItemType = base:weapon,
+        DisplayCategory = Weapon,
+        Weight = 2.0,
+        Icon = MissMichonne,
+        AttachmentType = Sword,
+        BaseSpeed = 1.1,
+        BreakSound = KatanaBreak,
+        Categories = base:longblade,
+        ConditionLowerChanceOneIn = 60,
+        ConditionMax = 100,
+        CritDmgMultiplier = 3.0,
+        CriticalChance = 40.0,
+        DamageCategory = Slash,
+        DamageMakeHole = true,
+        DoorDamage = 15,
+        DoorHitSound = KatanaHit,
+        DropSound = KatanaDrop,
+        HitAngleMod = -30.0,
+        HitFloorSound = KatanaHit,
+        HitSound = KatanaHit,
+        ImpactSound = KatanaHit,
+        KnockBackOnNoDeath = true,
+        KnockdownMod = 2.0,
+        MaxDamage = 13.0,
+        MaxHitcount = 3,
+        MaxRange = 1.55,
+        MinAngle = 0.72,
+        MinDamage = 13.0,
+        MinRange = 0.61,
+        MinimumSwingtime = 3.0,
+        PushBackMod = 0.5,
+        RunAnim = Run_Weapon2,
+        SubCategory = Swinging,
+        SwingAmountBeforeImpact = 0.02,
+        SwingAnim = Bat,
+        SwingSound = KatanaSwing,
+        Swingtime = 3.0,
+        Tags = base:hasmetal;base:fullblade,
+        TreeDamage = 0,
+        TwoHandWeapon = true,
+        WeaponLength = 0.4,
+        WeaponSprite = Katana,
+        Sharpness = 1.0,
+    }
+
+    item ButaneTorch
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Material,
+        Icon = ButaneTorch,
+        Weight = 0.3,
+        UseDelta = 0.0025,
+        ActivatedItem = true,
+        UseWhileEquipped = true,
+        LightDistance = 5,
+        LightStrength = 0.8,
+        TorchCone = false,
+        ticksPerEquipUse = 110,
+        WeightEmpty = 0.1,
+        SurvivalGear = true,
+        SoundMap = Activate UseLighter,
+        Tags = base:hasmetal;base:startfire,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       KAIT'S MISC: SKILL BOOKS
+       v15 FIX: Removed LvlSkillTrained/NumLevelsTrained/SkillTrained —
+       LvlSkillTrained=0 is invalid in B42.16 ("unhandled skill level 0").
+       XP is granted by the monitorSkillBooks() Lua daemon (+2 XP/min passive
+       while carried). Kept as literature for reading animation and NumberOfPages
+       so the player can still "read" them — the daemon handles the actual XP.
+    ───────────────────────────────────────────────────────────────────────── */
+    item GrandmasSecretRecipes
+    {
+        ItemType = base:literature,
+        DisplayCategory = SkillBook,
+        Icon = GrandmasSecretRecipes,
+        Weight = 0.8,
+        NumberOfPages = 160,
+        StaticModel = BookDarkCyan,
+        WorldStaticModel = BookDarkCyan_Ground,
+    }
+
+    item TenderLoinAndCare
+    {
+        ItemType = base:literature,
+        DisplayCategory = SkillBook,
+        Icon = TenderLoinAndCare,
+        Weight = 0.8,
+        NumberOfPages = 160,
+        StaticModel = BookLightGreen,
+        WorldStaticModel = BookLightGreen_Ground,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       DRAWING SKILL
+    ───────────────────────────────────────────────────────────────────────── */
+    item PlayerDrawing
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = PlayerDrawing,
+        Weight = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       KAIT'S MISC: ENERGY DRINKS
+       v9: Renamed to sound like real energy drink brands (Monster/Red Bull/Celsius).
+           EnduranceChange added to all energy drinks to give the energy feeling.
+           fatigueChange = -8.0 (negative = removes fatigue = gives energy/alertness).
+           Orange Kick uses OnEat callback for the 2hr fatigue buff daemon on top.
+           NOTE: FatigueChange in item script is capital F — confirmed from vanilla
+           cigarette/coffee items which use FatigueChange (capital). Lower 'f' is
+           silently ignored by the parser causing no effect.
+    ───────────────────────────────────────────────────────────────────────── */
+    item DrinkOrangeKick
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        EatType = Drink,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromCan,
+        Weight = 0.3,
+        Icon = DrinkOrangeKick,
+        HungerChange = -5.0,
+        ThirstChange = -40.0,
+        FatigueChange = -8.0,
+        EnduranceChange = 10.0,
+        Calories = 150.0,
+        Carbohydrates = 38.0,
+        Lipids = 0.0,
+        Proteins = 0.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+        OnEat = OnEat_DrinkOrangeKick,
+    }
+    item DrinkGrapeBlast
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        EatType = Drink,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromCan,
+        Weight = 0.3,
+        Icon = DrinkGrapeBlast,
+        HungerChange = -5.0,
+        ThirstChange = -40.0,
+        FatigueChange = -6.0,
+        EnduranceChange = 8.0,
+        Calories = 140.0,
+        Carbohydrates = 35.0,
+        Lipids = 0.0,
+        Proteins = 0.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+    item DrinkCherryFizz
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        EatType = Drink,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromCan,
+        Weight = 0.3,
+        Icon = DrinkCherryFizz,
+        HungerChange = -5.0,
+        ThirstChange = -40.0,
+        FatigueChange = -6.0,
+        EnduranceChange = 8.0,
+        Calories = 130.0,
+        Carbohydrates = 33.0,
+        Lipids = 0.0,
+        Proteins = 0.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+    item DrinkLemonLime
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        EatType = Drink,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromCan,
+        Weight = 0.3,
+        Icon = DrinkLemonLime,
+        HungerChange = -5.0,
+        ThirstChange = -45.0,
+        FatigueChange = -5.0,
+        EnduranceChange = 7.0,
+        Calories = 120.0,
+        Carbohydrates = 30.0,
+        Lipids = 0.0,
+        Proteins = 0.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+    item DrinkRootBeer
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        EatType = Drink,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromCan,
+        Weight = 0.3,
+        Icon = DrinkRootBeer,
+        HungerChange = -5.0,
+        ThirstChange = -40.0,
+        FatigueChange = -5.0,
+        EnduranceChange = 7.0,
+        Calories = 160.0,
+        Carbohydrates = 42.0,
+        Lipids = 0.0,
+        Proteins = 0.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+
+    item BlarqsSoda
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        EatType = Drink,
+        CustomContextMenu = Drink,
+        CustomEatSound = DrinkingFromCan,
+        Weight = 0.3,
+        Icon = BlarqsSoda,
+        HungerChange = -5.0,
+        ThirstChange = -45.0,
+        FatigueChange = -4.0,
+        EnduranceChange = 6.0,
+        Calories = 170.0,
+        Carbohydrates = 44.0,
+        Lipids = 0.0,
+        Proteins = 0.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+        Tooltip = Tooltip_BlarqsSoda,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       KAIT'S MISC: GRANOLA BARS
+    ───────────────────────────────────────────────────────────────────────── */
+    item GranolaChocolate
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.1,
+        Icon = GranolaBar,
+        HungerChange = -12.0,
+        Calories = 190.0,
+        Carbohydrates = 26.0,
+        Lipids = 8.0,
+        Proteins = 3.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+    item GranolaPeanutButter
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.1,
+        Icon = GranolaBar,
+        HungerChange = -14.0,
+        Calories = 210.0,
+        Carbohydrates = 22.0,
+        Lipids = 10.0,
+        Proteins = 6.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+    item GranolaHoneyOat
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.1,
+        Icon = GranolaBar,
+        HungerChange = -11.0,
+        Calories = 170.0,
+        Carbohydrates = 28.0,
+        Lipids = 5.0,
+        Proteins = 3.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+    item GranolaFruitNut
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.1,
+        Icon = GranolaFruitNut,
+        HungerChange = -13.0,
+        Calories = 200.0,
+        Carbohydrates = 24.0,
+        Lipids = 9.0,
+        Proteins = 4.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+    item GranolaBerryBlast
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.1,
+        Icon = GranolaBerryBlast,
+        HungerChange = -10.0,
+        Calories = 160.0,
+        Carbohydrates = 27.0,
+        Lipids = 4.0,
+        Proteins = 2.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       KAIT'S MISC: CEREALS
+    ───────────────────────────────────────────────────────────────────────── */
+    item CerealChocolatePuffs
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.5,
+        Icon = CerealChocolatePuffs,
+        HungerChange = -20.0,
+        Calories = 280.0,
+        Carbohydrates = 55.0,
+        Lipids = 3.0,
+        Proteins = 5.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+    item CerealFrostedFlakes
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.5,
+        Icon = CerealFrostedFlakes,
+        HungerChange = -20.0,
+        Calories = 270.0,
+        Carbohydrates = 58.0,
+        Lipids = 1.0,
+        Proteins = 4.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+    item CerealHoneyRings
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.5,
+        Icon = CerealHoneyRings,
+        HungerChange = -20.0,
+        Calories = 260.0,
+        Carbohydrates = 52.0,
+        Lipids = 3.0,
+        Proteins = 6.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+    item CerealCinnamonCrunch
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.5,
+        Icon = CerealCinnamonCrunch,
+        HungerChange = -20.0,
+        Calories = 290.0,
+        Carbohydrates = 56.0,
+        Lipids = 5.0,
+        Proteins = 3.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+    item CerealBranFlakes
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.5,
+        Icon = CerealBranFlakes,
+        HungerChange = -22.0,
+        Calories = 240.0,
+        Carbohydrates = 48.0,
+        Lipids = 2.0,
+        Proteins = 8.0,
+        DaysFresh = 365,
+        DaysTotallyRotten = 730,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       KAIT'S MISC: CHIPS
+    ───────────────────────────────────────────────────────────────────────── */
+    item ChipsOriginal
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.2,
+        Icon = ChipsOriginal,
+        HungerChange = -8.0,
+        Calories = 160.0,
+        Carbohydrates = 15.0,
+        Lipids = 10.0,
+        Proteins = 2.0,
+        ThirstChange = 10.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+    item ChipsBBQ
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.2,
+        Icon = ChipsBBQ,
+        HungerChange = -8.0,
+        Calories = 150.0,
+        Carbohydrates = 16.0,
+        Lipids = 9.0,
+        Proteins = 2.0,
+        ThirstChange = 12.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+    item ChipsSourCream
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.2,
+        Icon = ChipsSourCream,
+        HungerChange = -8.0,
+        Calories = 160.0,
+        Carbohydrates = 15.0,
+        Lipids = 10.0,
+        Proteins = 2.0,
+        ThirstChange = 10.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+    item ChipsJalapeno
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.2,
+        Icon = ChipsJalapeno,
+        HungerChange = -8.0,
+        Calories = 150.0,
+        Carbohydrates = 16.0,
+        Lipids = 9.0,
+        Proteins = 2.0,
+        ThirstChange = 15.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+    item ChipsSaltVinegar
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Weight = 0.2,
+        Icon = ChipsSaltVinegar,
+        HungerChange = -8.0,
+        Calories = 155.0,
+        Carbohydrates = 15.0,
+        Lipids = 10.0,
+        Proteins = 2.0,
+        ThirstChange = 12.0,
+        DaysFresh = 180,
+        DaysTotallyRotten = 365,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       KAIT'S MISC: KEYCHAIN BOOKS
+    ───────────────────────────────────────────────────────────────────────── */
+    item KeychainBook_Cooking
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Cooking,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_Carpentry
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Carpentry,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_Farming
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Farming,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_Fishing
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Fishing,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_Foraging
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Foraging,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_Electrical
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Electrical,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_Mechanics
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Mechanics,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_Metalworking
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Metalworking,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_Tailoring
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_Tailoring,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+    item KeychainBook_FirstAid
+    {
+        ItemType = base:normal,
+        DisplayCategory = SkillBook,
+        Icon = KeychainBook_FirstAid,
+        Weight = 0.05,
+        Tags = base:fitskeyring,
+        WorldStaticModel = BookClosedGround,
+        Tooltip = Tooltip_KeychainBook,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       HORTICULTURE & NARCOTICS
+       v9 FIXES:
+         - Joint_Indica: FatigueChange capitalized (was lowercase fatigueChange —
+           silently ignored by parser, causing zero fatigue effect).
+         - Joint_Sativa: Added EnduranceChange = 10.0 (hyperactive boost).
+           StressChange confirmed negative = stress reduction = alert/energized.
+         - Grinded buds: New items Bud_Sativa_Ground and Bud_Indica_Ground.
+           Rolling recipes now require the GROUND bud, not raw.
+           This enforces the grinder step before rolling.
+         - LSD item renamed to LSD_Tabs (display name change in translations).
+           Internal ID stays LSD_Blotter for save compatibility — only display changed.
+         - v9 NOTE on cocaine recipe: still disabled. Disinfectant is fluid
+           container in B42, cannot use as input without fluidTransfer workaround
+           which is undocumented. Using alternate path: CocaLeaves + Bleach (Empty)
+           is also gone. BEST CURRENT PATH: CocaLeaves + Bleach (full bleach bottle).
+           Bleach = Base.Bleach which still exists as fluid in B42. We route via
+           a Lua context-menu approach instead of craftRecipe (see MegaMod_ClientDaemons).
+    ───────────────────────────────────────────────────────────────────────── */
+    /* Three grinder tiers: Plastic (common, slow), Metal (standard), Crystal (rare, fast) */
+    item GrinderPlastic
+    {
+        ItemType = base:normal,
+        DisplayCategory = Material,
+        Icon = GrinderPlastic,
+        Weight = 0.15,
+        WorldStaticModel = PillBottleGround,
+        Tooltip = Tooltip_GrinderPlastic,
+    }
+    item Grinder
+    {
+        ItemType = base:normal,
+        DisplayCategory = Material,
+        Icon = Grinder,
+        Weight = 0.2,
+        WorldStaticModel = PillBottleGround,
+        Tooltip = Tooltip_Grinder,
+    }
+    item GrinderCrystal
+    {
+        ItemType = base:normal,
+        DisplayCategory = Material,
+        Icon = GrinderCrystal,
+        Weight = 0.25,
+        WorldStaticModel = PillBottleGround,
+        Tooltip = Tooltip_GrinderCrystal,
+    }
+    item RollingPapers
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = RollingPapers,
+        Weight = 0.01,
+        Tags = base:rollingpaper,
+        WorldStaticModel = BookClosedGround,
+    }
+    item Bud_Sativa
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Icon = Bud_Sativa,
+        Weight = 0.05,
+        HungerChange = 0.0,
+        DaysFresh = 14,
+        DaysTotallyRotten = 60,
+    }
+    /* Grinded sativa — produced by Grind_Sativa recipe, required for rolling */
+    item Bud_Sativa_Ground
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Icon = Bud_Sativa_Ground,
+        Weight = 0.04,
+        HungerChange = 0.0,
+        DaysFresh = 7,
+        DaysTotallyRotten = 30,
+    }
+    item Joint_Sativa
+    {
+        ItemType = base:food,
+        DisplayCategory = Junk,
+        Icon = Joint_Sativa,
+        Weight = 0.01,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        OnEat = OnEat_Joint_Sativa,
+        HungerChange = 10.0,
+        StressChange = -10,
+        BoredomChange = -40,
+        UnhappyChange = -15,
+        FatigueChange = -30.0,
+        EnduranceChange = 10.0,
+        CustomEatSound = ,
+        StaticModel = CigaretteRolled,
+        WorldStaticModel = CigaretteRolled,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 5,
+        InverseCoughProbability = 15,
+    }
+    item Bud_Indica
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Icon = nug_indica,
+        Weight = 0.05,
+        HungerChange = 0.0,
+        DaysFresh = 14,
+        DaysTotallyRotten = 60,
+    }
+    /* Grinded indica — produced by Grind_Indica recipe, required for rolling */
+    item Bud_Indica_Ground
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Icon = Bud_Indica_Ground,
+        Weight = 0.04,
+        HungerChange = 0.0,
+        DaysFresh = 7,
+        DaysTotallyRotten = 30,
+    }
+    item Joint_Indica
+    {
+        ItemType = base:food,
+        DisplayCategory = Junk,
+        Icon = Joint_Indica,
+        Weight = 0.01,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Cigarettes,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        OnEat = OnEat_Joint_Indica,
+        HungerChange = 10.0,
+        StressChange = -15,
+        BoredomChange = -50,
+        UnhappyChange = -10,
+        FatigueChange = 30.0,
+        EnduranceChange = -5.0,
+        CustomEatSound = ,
+        StaticModel = CigaretteRolled,
+        WorldStaticModel = CigaretteRolled,
+        Tags = base:useall;base:smokable,
+        Eattime = 460,
+        FoodSicknessChange = 5,
+        InverseCoughProbability = 15,
+    }
+    item CocaLeaves
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Icon = CocaLeaves,
+        Weight = 0.1,
+        HungerChange = 0.0,
+        DaysFresh = 7,
+        DaysTotallyRotten = 21,
+        ItemAfterCleaning = Base.CocaLeaves_Washed,
+        Tags = base:canbewashed,
+    }
+    item CocainePowder
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = coke_powder,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item BlottingPaper
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = BlottingPaper,
+        Weight = 0.02,
+        Tags = base:fabric,
+        WorldStaticModel = BookClosedGround,
+    }
+    /* v9: Internal ID kept as LSD_Blotter for save compatibility.
+       Display name changed to "LSD Tabs" in ItemName_EN.txt. */
+    item LSD_Blotter
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Blotter,
+        Weight = 0.01,
+        WorldStaticModel = BookClosedGround,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       HORTICULTURE RECIPES
+       v9: Rolling recipes now require GROUND bud (Bud_Sativa_Ground / Bud_Indica_Ground).
+           Grind recipes output the new ground items (not raw bud).
+           This forces the grinder step.
+    ───────────────────────────────────────────────────────────────────────── */
+    craftRecipe Roll_Sativa_Joint
+    {
+        timedAction = Making,
+        Time = 30,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Sativa_Ground] mode:destroy,
+            item 1 [Base.RollingPapers;Base.CigaretteRollingPapers] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.Joint_Sativa,
+        }
+    }
+    craftRecipe Roll_Indica_Joint
+    {
+        timedAction = Making,
+        Time = 30,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Indica_Ground] mode:destroy,
+            item 1 [Base.RollingPapers;Base.CigaretteRollingPapers] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.Joint_Indica,
+        }
+    }
+    /* Plastic grinder: slow, 2x output */
+    craftRecipe Grind_Sativa_Plastic
+    {
+        timedAction = Making,
+        Time = 80,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Sativa] mode:destroy,
+            item 1 [Base.GrinderPlastic] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.Bud_Sativa_Ground,
+        }
+    }
+    craftRecipe Grind_Indica_Plastic
+    {
+        timedAction = Making,
+        Time = 80,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Indica] mode:destroy,
+            item 1 [Base.GrinderPlastic] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.Bud_Indica_Ground,
+        }
+    }
+    /* Metal grinder: standard, 2x output */
+    craftRecipe Grind_Sativa
+    {
+        timedAction = Making,
+        Time = 50,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Sativa] mode:destroy,
+            item 1 [Base.Grinder] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.Bud_Sativa_Ground,
+        }
+    }
+    craftRecipe Grind_Indica
+    {
+        timedAction = Making,
+        Time = 50,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Indica] mode:destroy,
+            item 1 [Base.Grinder] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.Bud_Indica_Ground,
+        }
+    }
+    /* Crystal grinder: fast, 3x output */
+    craftRecipe Grind_Sativa_Crystal
+    {
+        timedAction = Making,
+        Time = 30,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Sativa] mode:destroy,
+            item 1 [Base.GrinderCrystal] mode:keep,
+        }
+        outputs
+        {
+            item 3 Base.Bud_Sativa_Ground,
+        }
+    }
+    craftRecipe Grind_Indica_Crystal
+    {
+        timedAction = Making,
+        Time = 30,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Indica] mode:destroy,
+            item 1 [Base.GrinderCrystal] mode:keep,
+        }
+        outputs
+        {
+            item 3 Base.Bud_Indica_Ground,
+        }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       v15: BONG SYSTEM
+       Reusable water pipe. Pack with ground cannabis, smoke with lighter.
+       Uses Pipe EatType (like vanilla SmokingPipe). Stronger + longer high
+       than joints. Bong is kept (mode:keep), only cannabis is consumed.
+       Uses WaterBottle model as placeholder until custom model is made.
+    ───────────────────────────────────────────────────────────────────────── */
+    item Bong
+    {
+        ItemType = base:food,
+        DisplayCategory = Material,
+        Icon = Bong,
+        Weight = 0.8,
+        HungerChange = 0,
+        CantBeFrozen = true,
+        WorldStaticModel = WaterBottle_Ground,
+        Tooltip = Tooltip_Bong,
+    }
+    item BongPacked_Sativa
+    {
+        ItemType = base:food,
+        DisplayCategory = Junk,
+        Icon = BongPacked_Sativa,
+        Weight = 0.85,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Pipe,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        OnEat = OnEat_BongPacked_Sativa,
+        HungerChange = 12.0,
+        StressChange = -20,
+        BoredomChange = -60,
+        UnhappyChange = -25,
+        FatigueChange = -40.0,
+        EnduranceChange = 12.0,
+        CustomEatSound = ,
+        ReplaceOnUse = Base.Bong,
+        StaticModel = CanPipe,
+        WorldStaticModel = CanPipe,
+        Tags = base:useall;base:smokable,
+        Eattime = 920,
+        FoodSicknessChange = 3,
+        InverseCoughProbability = 8,
+    }
+    item BongPacked_Indica
+    {
+        ItemType = base:food,
+        DisplayCategory = Junk,
+        Icon = BongPacked_Indica,
+        Weight = 0.85,
+        CantBeFrozen = true,
+        CustomContextMenu = Smoke,
+        EatType = Pipe,
+        RequireInHandOrInventory = Base.CandleLit/Base.Matches/Base.Matchbox/Base.LighterDisposable/Base.Lighter/Base.LighterBBQ/Base.Lighter_Battery,
+        OnEat = OnEat_BongPacked_Indica,
+        HungerChange = 12.0,
+        StressChange = -25,
+        BoredomChange = -70,
+        UnhappyChange = -20,
+        FatigueChange = 40.0,
+        EnduranceChange = -8.0,
+        CustomEatSound = ,
+        ReplaceOnUse = Base.Bong,
+        StaticModel = CanPipe,
+        WorldStaticModel = CanPipe,
+        Tags = base:useall;base:smokable,
+        Eattime = 920,
+        FoodSicknessChange = 3,
+        InverseCoughProbability = 8,
+    }
+    craftRecipe Pack_Bong_Sativa
+    {
+        timedAction = Making,
+        Time = 20,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Sativa_Ground] mode:destroy,
+            item 1 [Base.Bong] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.BongPacked_Sativa,
+        }
+    }
+    craftRecipe Pack_Bong_Indica
+    {
+        timedAction = Making,
+        Time = 20,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Indica_Ground] mode:destroy,
+            item 1 [Base.Bong] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.BongPacked_Indica,
+        }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       v11: PLANTABLE SEEDS
+       Format matches vanilla HempSeed / TobaccoSeed exactly (B42.14.0).
+    ───────────────────────────────────────────────────────────────────────── */
+    item Seed_Sativa
+    {
+        ItemType = base:normal,
+        DisplayCategory = Gardening,
+        Icon = Seed_Sativa,
+        Weight = 0.02,
+        WorldStaticModel = Seeds_Generic,
+        Tags = base:isseed,
+    }
+    item Seed_Indica
+    {
+        ItemType = base:normal,
+        DisplayCategory = Gardening,
+        Icon = Seed_Indica,
+        Weight = 0.02,
+        WorldStaticModel = Seeds_Generic,
+        Tags = base:isseed,
+    }
+    item Seed_Coca
+    {
+        ItemType = base:normal,
+        DisplayCategory = Gardening,
+        Icon = Seed_Coca,
+        Weight = 0.02,
+        WorldStaticModel = Seeds_Generic,
+        Tags = base:isseed,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       v11: COCAINE CRAFTING CHAIN — INTERMEDIATE ITEMS
+    ───────────────────────────────────────────────────────────────────────── */
+    item CocaLeaves_Washed
+    {
+        ItemType = base:food,
+        DisplayCategory = Food,
+        Icon = CocaLeaves_Washed,
+        Weight = 0.12,
+        HungerChange = 0.0,
+        DaysFresh = 3,
+        DaysTotallyRotten = 7,
+        EvolvedRecipe = Stew:10,
+        FoodType = Vegetables,
+    }
+    item CocaPaste
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = CocaPaste,
+        Weight = 0.08,
+        WorldStaticModel = PillBottleGround,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       v11: SEED EXTRACTION RECIPES
+    ───────────────────────────────────────────────────────────────────────── */
+    craftRecipe Extract_Sativa_Seeds
+    {
+        timedAction = Making,
+        Time = 40,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Sativa] mode:destroy,
+            item 1 [Base.KitchenKnife;Base.HuntingKnife;Base.Scissors] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.Seed_Sativa,
+        }
+    }
+    craftRecipe Extract_Indica_Seeds
+    {
+        timedAction = Making,
+        Time = 40,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.Bud_Indica] mode:destroy,
+            item 1 [Base.KitchenKnife;Base.HuntingKnife;Base.Scissors] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.Seed_Indica,
+        }
+    }
+    craftRecipe Extract_Coca_Seeds
+    {
+        timedAction = Making,
+        Time = 40,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.CocaLeaves] mode:destroy,
+            item 1 [Base.KitchenKnife;Base.HuntingKnife;Base.Scissors] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.Seed_Coca,
+        }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       v11: COCAINE CRAFTING CHAIN
+       Step 1: Wash leaves with water
+       Step 2: Boil washed leaves in gasoline (Petrol fluid) in a Pot
+       Step 3: Bake paste in a BakingTray to get cocaine powder
+    ───────────────────────────────────────────────────────────────────────── */
+    /* Wash_Coca_Leaves recipe REMOVED in v12 — vanilla canbewashed tag handles this now.
+       Right-click any sink with Coca Leaves to wash them. */
+    craftRecipe Boil_Coca_In_Gasoline
+    {
+        timedAction = Making,
+        Time = 200,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 3 [Base.CocaLeaves_Washed] mode:destroy,
+            item 1 [Base.Pot] mode:keep,
+            item 1 [*],
+            -fluid 1.0 [Petrol],
+        }
+        outputs
+        {
+            item 1 Base.CocaPaste,
+        }
+    }
+    craftRecipe Bake_Cocaine
+    {
+        timedAction = Making,
+        Time = 150,
+        OnCreate = Recipe.OnCreate.BakeCocaine,
+        inputs
+        {
+            item 1 [Base.CocaPaste] mode:destroy,
+            item 1 [Base.BakingTray] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.CocainePowder,
+        }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       v15: LSD STRAIN SYSTEM — 13 strains × 3 forms = 39 items
+       Each strain has: Vial (crafted), Sheet (soaked tabs, 10 uses), Single (1 tab)
+       LSD_Blotter kept above for save compatibility.
+       Old generic LSD_Vial/LSD_Tabs/LSD_Tab_Single replaced by strain variants.
+       Crafting produces a random strain via OnCreate Lua callback.
+    ───────────────────────────────────────────────────────────────────────── */
+    item LSD_Vial_Aqua_Velvet
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Aqua_Velvet,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Aqua_Velvet
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Aqua_Velvet,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Aqua_Velvet
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Aqua_Velvet,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Black_Tar
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Black_Tar,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Black_Tar
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Black_Tar,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Black_Tar
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Black_Tar,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Blue_Dream
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Blue_Dream,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Blue_Dream
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Blue_Dream,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Blue_Dream
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Blue_Dream,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Cherry_Bomb
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Cherry_Bomb,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Cherry_Bomb
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Cherry_Bomb,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Cherry_Bomb
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Cherry_Bomb,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Crimson_Kiss
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Crimson_Kiss,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Crimson_Kiss
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Crimson_Kiss,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Crimson_Kiss
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Crimson_Kiss,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Golden_Teacher
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Golden_Teacher,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Golden_Teacher
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Golden_Teacher,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Golden_Teacher
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Golden_Teacher,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Green_Goddess
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Green_Goddess,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Green_Goddess
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Green_Goddess,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Green_Goddess
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Green_Goddess,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Industrial_Batch
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Industrial_Batch,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Industrial_Batch
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Industrial_Batch,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Industrial_Batch
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Industrial_Batch,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Mystery_Batch_Fallback
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Mystery_Batch_Fallback,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Mystery_Batch_Fallback
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Mystery_Batch_Fallback,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Mystery_Batch_Fallback
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Mystery_Batch_Fallback,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Orange_Sunshine
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Orange_Sunshine,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Orange_Sunshine
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Orange_Sunshine,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Orange_Sunshine
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Orange_Sunshine,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Pink_Floyd
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Pink_Floyd,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Pink_Floyd
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Pink_Floyd,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Pink_Floyd
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Pink_Floyd,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_Purple_Haze
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_Purple_Haze,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_Purple_Haze
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_Purple_Haze,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_Purple_Haze
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_Purple_Haze,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Vial_White_Lightning
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Vial_White_Lightning,
+        Weight = 0.05,
+        WorldStaticModel = PillBottleGround,
+    }
+    item LSD_Sheet_White_Lightning
+    {
+        ItemType = base:drainable,
+        DisplayCategory = Junk,
+        Icon = LSD_Sheet_White_Lightning,
+        Weight = 0.01,
+        UseDelta = 0.1,
+        WorldStaticModel = BookClosedGround,
+    }
+    item LSD_Single_White_Lightning
+    {
+        ItemType = base:normal,
+        DisplayCategory = Junk,
+        Icon = LSD_Single_White_Lightning,
+        Weight = 0.001,
+        WorldStaticModel = BookClosedGround,
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       v13: LSD CRAFTING RECIPES
+       Step 1: Cut paper into blotting paper (needs scissors)
+       Step 2: Mix dye + bleach into LSD vial (OnCreate reads dye RGB → strain name)
+       Step 3: Soak blotting paper in vial to make tabs
+    ───────────────────────────────────────────────────────────────────────── */
+    craftRecipe Cut_Blotting_Paper
+    {
+        timedAction = Making,
+        Time = 10,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 1 [Base.SheetPaper2] mode:destroy,
+            item 1 [Base.Scissors] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.BlottingPaper,
+        }
+    }
+    craftRecipe Mix_LSD_Solution
+    {
+        timedAction = Making,
+        Time = 60,
+        OnCreate = Recipe.OnCreate.MixLSDSolution,
+        inputs
+        {
+            item 1 [Base.HairDyeCommon;Base.HairDyeUncommon;Base.HairDyeRare;Base.IndustrialDye] mode:destroy,
+            item 1 [Base.BucketEmpty] mode:keep,
+            item 1 [*],
+            -fluid 0.5 [Bleach],
+        }
+        outputs
+        {
+            item 1 Base.LSD_Vial_Mystery_Batch_Fallback,
+        }
+    }
+    craftRecipe Soak_LSD_Tabs
+    {
+        timedAction = Making,
+        Time = 30,
+        OnCreate = Recipe.OnCreate.SoakLSDTabs,
+        inputs
+        {
+            item 1 [Base.LSD_Vial_Aqua_Velvet;Base.LSD_Vial_Black_Tar;Base.LSD_Vial_Blue_Dream;Base.LSD_Vial_Cherry_Bomb;Base.LSD_Vial_Crimson_Kiss;Base.LSD_Vial_Golden_Teacher;Base.LSD_Vial_Green_Goddess;Base.LSD_Vial_Industrial_Batch;Base.LSD_Vial_Mystery_Batch_Fallback;Base.LSD_Vial_Orange_Sunshine;Base.LSD_Vial_Pink_Floyd;Base.LSD_Vial_Purple_Haze;Base.LSD_Vial_White_Lightning] mode:destroy,
+            item 1 [Base.BlottingPaper] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.LSD_Sheet_Mystery_Batch_Fallback,
+        }
+    }
+
+}

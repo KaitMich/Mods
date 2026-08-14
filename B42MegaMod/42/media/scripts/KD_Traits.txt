@@ -1,0 +1,78 @@
+module Base
+{
+    character_trait_definition kaitsmm:steelstomach
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = kaitsmm:steelstomach,
+        Cost = 5,
+        UIName = UI_trait_steelstomach,
+        UIDescription = UI_trait_steelstomachDesc,
+        MutuallyExclusiveTraits = base:irongut;base:weakstomach;kaitsmm:lactoseintolerant,
+    }
+
+    character_trait_definition kaitsmm:foodie
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = kaitsmm:foodie,
+        Cost = 4,
+        UIName = UI_trait_foodie,
+        UIDescription = UI_trait_foodieDesc,
+        MutuallyExclusiveTraits = kaitsmm:guiltyeater,
+    }
+
+    character_trait_definition kaitsmm:religiousfaster
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = kaitsmm:religiousfaster,
+        Cost = 3,
+        UIName = UI_trait_religiousfaster,
+        UIDescription = UI_trait_religiousfasterDesc,
+        MutuallyExclusiveTraits = kaitsmm:bingeeater,
+    }
+
+    character_trait_definition kaitsmm:diabetes
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = kaitsmm:diabetes,
+        Cost = -8,
+        UIName = UI_trait_diabetes,
+        UIDescription = UI_trait_diabetesDesc,
+    }
+
+    character_trait_definition kaitsmm:guiltyeater
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = kaitsmm:guiltyeater,
+        Cost = -4,
+        UIName = UI_trait_guiltyeater,
+        UIDescription = UI_trait_guiltyeaterDesc,
+        MutuallyExclusiveTraits = kaitsmm:foodie,
+    }
+
+    character_trait_definition kaitsmm:bingeeater
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = kaitsmm:bingeeater,
+        Cost = -4,
+        UIName = UI_trait_bingeeater,
+        UIDescription = UI_trait_bingeeaterDesc,
+        MutuallyExclusiveTraits = kaitsmm:religiousfaster,
+    }
+
+    character_trait_definition kaitsmm:lactoseintolerant
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = kaitsmm:lactoseintolerant,
+        Cost = -3,
+        UIName = UI_trait_lactoseintolerant,
+        UIDescription = UI_trait_lactoseintolerantDesc,
+        MutuallyExclusiveTraits = kaitsmm:steelstomach,
+    }
+}

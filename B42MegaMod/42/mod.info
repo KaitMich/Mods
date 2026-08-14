@@ -1,0 +1,6 @@
+name=Kait's Mega Mod Collection
+id=KaitsMegaMod
+modversion=15.0.0
+poster=poster.png
+description=Unified B42 mod: Gut Feelings dietary traits, Kait's Misc Overhaul (weapons/food/books), Drawing Skill, Hidden Threats, Horticulture & Narcotics Lab. Works standalone; Moodle Framework is optional and only adds icons for the custom moodles (Stoned, Euphoria, DrugParanoia, etc.) — without it the underlying effects still apply, the moodles just stay blank.
+versionMin=42.0.0

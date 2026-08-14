@@ -1,0 +1,8 @@
+-- B42 trait pre-registration (must use CharacterTrait.register, not registries table)
+CharacterTrait.register("kaitsmm:steelstomach")
+CharacterTrait.register("kaitsmm:foodie")
+CharacterTrait.register("kaitsmm:religiousfaster")
+CharacterTrait.register("kaitsmm:diabetes")
+CharacterTrait.register("kaitsmm:guiltyeater")
+CharacterTrait.register("kaitsmm:bingeeater")
+CharacterTrait.register("kaitsmm:lactoseintolerant")
