@@ -1,19 +1,19 @@
-# SUBNAUTICA 2 — MASTER CHEAT DOCUMENT
+# SUBNAUTICA 2 - MASTER CHEAT DOCUMENT
 
 Everything discovered for the 2026-07-22 Steam early-access build.
-Runs entirely through Cheat Engine's Lua Engine — no in-game console, no mods required.
+Runs entirely through Cheat Engine's Lua Engine - no in-game console, no mods required.
 
 ---
 
-## HOW IT WORKS — read this once
+## HOW IT WORKS - read this once
 
 There are THREE ways to fire a cheat, because different cheats live in different places.
 
-1. **String console** — `cheat("name")`. Reaches the 292 native commands. Handles arguments.
+1. **String console** - `cheat("name")`. Reaches the 292 native commands. Handles arguments.
    This is your default. A handful of commands crash through it (see the crash list).
-2. **Vtable direct** — `fly()` / `noclip()` / `callIdx(N)`. For the movement cheats that crash
+2. **Vtable direct** - `fly()` / `noclip()` / `callIdx(N)`. For the movement cheats that crash
    through the string console. Needs the guard patches applied (the session script does this).
-3. **Memory patches** — the guard unlock and the free-placement patch. Byte edits, not calls.
+3. **Memory patches** - the guard unlock and the free-placement patch. Byte edits, not calls.
 
 **The ~37 Blueprint commands cannot be reached at all** from Cheat Engine. They share one
 bytecode entry point and need ProcessEvent marshalling. They're listed at the end, flagged,
@@ -21,7 +21,7 @@ so you know they exist and know not to waste time on them here. Reaching them ne
 
 ---
 
-## STEP 1 — session startup (paste once per save load)
+## STEP 1 - session startup (paste once per save load)
 
 Load fully into your save, attach CE to `Subnautica2-Win64-Shipping.exe`, open Memory View →
 Tools → Lua Engine, paste this whole block, Execute. You should see CM, PC and IMPL all non-zero.
@@ -80,7 +80,7 @@ print(string.format('CM %X   PC %X   IMPL %X', CM or 0, PC or 0, IMPL or 0))
 
 ---
 
-## STEP 2 — after ANY save change, death, or level load
+## STEP 2 - after ANY save change, death, or level load
 
 The PlayerController is destroyed and rebuilt. Your old PC points at freed memory and the next
 `cheat()` WILL crash. Run this to refresh it (BASE and IMPL stay valid):
@@ -97,7 +97,7 @@ print(string.format('PC refreshed %X', PC or 0))
 
 ---
 
-## MOVEMENT — use these, NOT cheat()
+## MOVEMENT - use these, NOT cheat()
 
 These crash through the string console. Vtable route only. Needs guards patched (startup does it).
 
@@ -107,11 +107,11 @@ noclip()       -- toggle noclip / pass through walls and the map boundary
 callIdx(94)    -- god mode, if cheat("God") ever fails
 ```
 
-**Never run `callIdx(95)`** — it freezes the game with no recovery.
+**Never run `callIdx(95)`** - it freezes the game with no recovery.
 
 ### PLAYER STATE
 
-God/Invisible/FastSwim are toggles — run again to turn off. UnlockAllBioAbilities gives every biomod at once.
+God/Invisible/FastSwim are toggles - run again to turn off. UnlockAllBioAbilities gives every biomod at once.
 
 ```lua
 cheat("God")
@@ -162,7 +162,7 @@ cheat("ClearBiomods")
 
 ### TELEPORT & COORDINATES
 
-Run DumpAllGotoNames first — it prints every valid Goto name to the log. Warp takes numbers so it's crash-safe; Goto takes a name so only use names from the dump.
+Run DumpAllGotoNames first - it prints every valid Goto name to the log. Warp takes numbers so it's crash-safe; Goto takes a name so only use names from the dump.
 
 ```lua
 cheat("Goto <LocationName>")
@@ -178,7 +178,7 @@ cheat("PlayerStart <PlayerStartTag>")
 
 ### BUILDING
 
-NoCost = free materials. FreeBuild = placement freedom. UnlimitedPower = no power draw. Many Base* are TOGGLES with no on-screen feedback — run each ONCE and test before adding another, or you lose track of state. See the free-placement memory patch below for pieces that won't connect.
+NoCost = free materials. FreeBuild = placement freedom. UnlimitedPower = no power draw. Many Base* are TOGGLES with no on-screen feedback - run each ONCE and test before adding another, or you lose track of state. See the free-placement memory patch below for pieces that won't connect.
 
 ```lua
 cheat("FreeBuild")
@@ -221,7 +221,7 @@ cheat("ToggleFog")
 
 ### CREATURES & ACTORS
 
-SpawnCreature/KillAllOfClass take a name — crash risk. DestroyCreatures/KillAll/ListAllActors are no-arg and safe.
+SpawnCreature/KillAllOfClass take a name - crash risk. DestroyCreatures/KillAll/ListAllActors are no-arg and safe.
 
 ```lua
 cheat("SpawnCreature <CreatureNameAndQuantity>")
@@ -236,7 +236,7 @@ cheat("WorldPopRemove <ResourceName>")
 
 ### CAMERA
 
-ToggleFreeCam is the detached fly-camera — great for scouting out of bounds without the fly() crash risk. SetFOV takes a number.
+ToggleFreeCam is the detached fly-camera - great for scouting out of bounds without the fly() crash risk. SetFOV takes a number.
 
 ```lua
 cheat("ToggleFreeCam")
@@ -252,7 +252,7 @@ cheat("SetFOV <Angle>")
 
 ### UI & HUD
 
-HideHud is a clean toggle for screenshots. NOTE: ToggleDebugUI only toggles a hide-flag, it does NOT open the dev menu — don't bother with it.
+HideHud is a clean toggle for screenshots. NOTE: ToggleDebugUI only toggles a hide-flag, it does NOT open the dev menu - don't bother with it.
 
 ```lua
 cheat("HideHud")
@@ -311,7 +311,7 @@ cheat("SetAutoSaveDuration <Duration>")
 
 ### MACROS, HISTORY, DEBUG
 
-History prints the command history shipped in the build — sometimes reveals the exact syntax the devs used. RunMacro takes a macro name.
+History prints the command history shipped in the build - sometimes reveals the exact syntax the devs used. RunMacro takes a macro name.
 
 ```lua
 cheat("RunMacro <MacroName>")
@@ -496,11 +496,11 @@ cheat("surface")
 
 ## MEMORY PATCHES (byte edits, not commands)
 
-### Guard unlock — REQUIRED for fly()/noclip()
+### Guard unlock - REQUIRED for fly()/noclip()
 Already applied by the startup script's `unlock()`. Turns the 8 "disabled in this build"
 checks from jne into jmp. `relock()` reverts. Re-applied every session automatically.
 
-### Free-placement — for base pieces that won't connect
+### Free-placement - for base pieces that won't connect
 Ports the TooManyRooms mod patches (GPL-3.0, github.com/Zeusfail/Too-Many-Rooms) to this
 Steam build. Removes the placement collision/surface checks. Paste after startup:
 
@@ -525,20 +525,20 @@ apply collision only (drop the second patch line) and test.
 
 ---
 
-## THINGS THAT CRASH — do not do these
+## THINGS THAT CRASH - do not do these
 
-- `cheat("fly")`, `cheat("noclip")` — use fly()/noclip() instead
-- `cheat("ToggleDebugUI")`, `cheat("ToggleDebug")` — UI commands crash the dispatcher
+- `cheat("fly")`, `cheat("noclip")` - use fly()/noclip() instead
+- `cheat("ToggleDebugUI")`, `cheat("ToggleDebug")` - UI commands crash the dispatcher
 - Any Item/Spawn/Goto/AddTag/SpawnCreature with a NAME that doesn't exist
-- `cheat("Spawn Tadpole")` — Tadpole isn't an item; it crashed
-- `callIdx(95)` — freezes the game
-- Guessing gameplay tag names — a bad tag derefs null and crashes
+- `cheat("Spawn Tadpole")` - Tadpole isn't an item; it crashed
+- `callIdx(95)` - freezes the game
+- Guessing gameplay tag names - a bad tag derefs null and crashes
 
 SAFE RULE OF THUMB: no-argument commands rarely crash. Name-argument commands crash on a bad name.
 
 ---
 
-## BLUEPRINT COMMANDS — CANNOT be run from Cheat Engine (37)
+## BLUEPRINT COMMANDS - CANNOT be run from Cheat Engine (37)
 
 These exist but share one bytecode entry point; the string dispatcher can't resolve them
 (confirmed: cheat("GotoLifepod") does nothing, cheat("ToggleDebug") does nothing).
@@ -585,7 +585,7 @@ UnlockAllDialogueLogs
 ```
 
 The dev menu itself is the widget WBP_CheatInput_C (its buttons are GodButton, ItemButton,
-GotoButton, DiagSonar, DiagMap etc). It's pushed from Blueprint via CommonUI — no code-side
+GotoButton, DiagSonar, DiagMap etc). It's pushed from Blueprint via CommonUI - no code-side
 opener exists, so it can only be summoned by a mod creating the widget and adding it to viewport.
 
 ---
